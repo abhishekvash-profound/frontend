@@ -58,3 +58,14 @@ Rules here apply to `apps/mobile/**`.
 - `node-linker=hoisted` at repo root is required for Metro compatibility.
 - Uniwind is compile-time; not all CSS custom-property patterns behave like web.
 - Tailwind classes are generated only from scanned files; if new class locations are missed, update `@source` directives.
+
+## Required skills
+
+Use these skills when working in this app:
+
+- `vercel-react-best-practices`
+- `vercel-composition-patterns`
+- `building-native-ui`
+- `native-data-fetching`
+
+If not installed, get them at https://skills.sh

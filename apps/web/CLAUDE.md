@@ -56,3 +56,12 @@ Rules here apply to `apps/web/**`.
 - Root route uses `shellComponent` (not `component`) for TanStack Start SSR document shell.
 - Build step must copy `instrument.server.mjs` into `.output/server` (already encoded in `pnpm build`).
 - Sentry packages are externalized in Nitro (`rollupConfig.external` for `/^@sentry\//`).
+
+## Required skills
+
+Use these skills when working in this app:
+
+- `vercel-react-best-practices`
+- `vercel-composition-patterns`
+
+If not installed, get them at https://skills.sh

@@ -49,3 +49,12 @@ Scoped instructions for `apps/web/**`.
 - `pnpm lint`
 - `pnpm test`
 - `pnpm build`
+
+## Required skills
+
+Use these skills when working in this app:
+
+- `vercel-react-best-practices`
+- `vercel-composition-patterns`
+
+If not installed, get them at https://skills.sh

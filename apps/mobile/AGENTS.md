@@ -47,3 +47,14 @@ Scoped instructions for `apps/mobile/**`.
 
 - Start app and smoke test flows in Expo: `pnpm start`
 - If platform-specific behavior changed, verify one native target: `pnpm ios` or `pnpm android`
+
+## Required skills
+
+Use these skills when working in this app:
+
+- `vercel-react-best-practices`
+- `vercel-composition-patterns`
+- `building-native-ui`
+- `native-data-fetching`
+
+If not installed, get them at https://skills.sh
