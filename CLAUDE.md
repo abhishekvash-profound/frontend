@@ -4,7 +4,7 @@ This file provides guidance to Claude Code when working in this monorepo.
 
 ## Monorepo Structure
 
-pnpm workspaces monorepo with hoisted `node_modules` (`node-linker=hoisted` in `.npmrc`, required by Metro/React Native).
+pnpm workspaces monorepo with hoisted `node_modules` (`node-linker=hoisted` + `shamefully-hoist=true` in `.npmrc`, required by Metro/React Native).
 
 ```
 frontend/
@@ -29,6 +29,7 @@ frontend/
 - **Format check:** `pnpm format`
 - **Format fix:** `pnpm check`
 - **Run web tests:** `pnpm --filter profound-web test`
+- **Clean all:** `pnpm clean` (removes all `node_modules` dirs and lockfile)
 
 ## Shared Package (`@profound/shared`)
 
@@ -51,13 +52,6 @@ Both `apps/web/src/styles.css` and `apps/mobile/src/global.css` include `@source
 ## React Version Alignment
 
 Expo SDK 54 pins React at `~19.1.0`. The root `package.json` has `pnpm.overrides` forcing `react` and `react-dom` to `~19.1.0` across the workspace. This prevents duplicate React copies which cause hooks/context errors.
-
-## Cross-Platform Components
-
-- `.web.tsx` files for web (uses HTML elements + Tailwind classes)
-- `.native.tsx` files for React Native (uses RN components + Uniwind classes)
-- Vite resolves `.web.tsx` via `resolve.extensions` in `vite.config.ts`
-- Metro resolves `.native.tsx` natively
 
 ## Dependency Management
 
