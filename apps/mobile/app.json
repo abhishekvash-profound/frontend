@@ -1,0 +1,12 @@
+{
+  "expo": {
+    "scheme": "profound",
+    "userInterfaceStyle": "automatic",
+    "orientation": "default",
+    "web": {
+      "output": "static"
+    },
+    "name": "profound-mobile",
+    "slug": "profound-mobile"
+  }
+}
