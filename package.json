@@ -36,6 +36,7 @@
         "radix-ui": "^1.4.3",
         "react": "~19.1.0",
         "react-dom": "~19.1.0",
+        "react-grab": "^0.1.16",
         "react-hook-form": "^7.71.1",
         "tailwind-merge": "^3.5.0",
         "tailwindcss": "^4.2.0",
@@ -45,9 +46,6 @@
         "zustand": "^5.0.11"
     },
     "devDependencies": {
-        "prettier": "^3.8.1",
-        "prettier-plugin-tailwindcss": "^0.7.2",
-        "typescript": "^5.9.3",
         "@tanstack/devtools-vite": "^0.3.12",
         "@tanstack/eslint-config": "^0.3.4",
         "@testing-library/dom": "^10.4.1",
@@ -58,6 +56,9 @@
         "@vitejs/plugin-react": "^5.1.4",
         "babel-plugin-react-compiler": "^1.0.0",
         "jsdom": "^27.4.0",
+        "prettier": "^3.8.1",
+        "prettier-plugin-tailwindcss": "^0.7.2",
+        "typescript": "^5.9.3",
         "vite": "^7.3.1",
         "vitest": "^3.2.4"
     }
