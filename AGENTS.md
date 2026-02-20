@@ -1,63 +1,56 @@
 # AGENTS.md
 
-Agent instructions for this monorepo.
+Agent instructions for the Profound web app (TanStack Start).
 
-## Scope and precedence
+## Commands
 
-- This file applies to the whole repository.
-- Nested `AGENTS.md` files override this file for their subtree (`apps/web`, `apps/mobile`, `packages/shared`).
-- If instructions conflict, follow: user prompt > nearest `AGENTS.md` > parent `AGENTS.md`.
-
-## Repository map
-
-```
-frontend/
-├─ apps/
-│  ├─ web/      # TanStack Start app (profound-web)
-│  └─ mobile/   # Expo app (profound-mobile)
-├─ packages/
-│  └─ shared/   # @profound/shared
-└─ workspace config (pnpm, TypeScript, Prettier)
-```
+- Dev: `pnpm run dev` (port 3000, loads `.env.local`)
+- Build: `pnpm run build`
+- Start built output: `pnpm run start`
+- Preview build: `pnpm run preview`
+- Lint: `pnpm run lint`
+- Typecheck: `pnpm run typecheck`
+- Format write: `pnpm run format`
+- Format check: `pnpm run format:check`
+- Test: `pnpm run test`
+- Fix lint + format: `pnpm run check`
 
 ## Hard rules
 
-- Use `pnpm` only (no npm/yarn lockfiles).
-- Keep root `.npmrc` settings (`node-linker=hoisted`, `shamefully-hoist=true`) unchanged for Metro compatibility.
-- Keep React aligned at `~19.1.0` workspace-wide via root `pnpm.overrides`.
-- Do not edit generated/build/state directories: `**/node_modules/**`, `apps/web/.output/**`, `apps/web/.tanstack/**`, `apps/mobile/.expo/**`.
-- `@profound/shared` has no build step; export raw TypeScript/CSS and update `packages/shared/package.json` `exports` for new public entry points.
-- Shared code must not import app runtime env directly; pass env/config through function parameters.
+- Use `pnpm` only. Do not introduce npm/yarn lockfiles.
+- Do not edit generated/build files: `src/routeTree.gen.ts`, `.output/**`, `.tanstack/**`.
+- Keep file-based routes in `src/routes/**` using TanStack route APIs.
+- Use `createServerFn()` for server-callable behavior instead of ad-hoc RPC.
+- Keep typed env boundary in `src/env.ts` (`VITE_` prefix for client variables).
+- React Compiler is enabled; avoid manual `useMemo`/`useCallback` unless profiling proves need.
 
-## Setup and development commands (repo root)
+## Architecture anchors
 
-- Install deps: `pnpm install`
-- Dev web: `pnpm dev:web`
-- Dev mobile: `pnpm dev:mobile`
-- Build web: `pnpm build:web`
-- Lint web: `pnpm --filter profound-web lint`
-- Test web: `pnpm --filter profound-web test`
-- Format check: `pnpm format`
-- Format write: `pnpm check`
+- Router setup: `src/router.tsx`
+- Root document shell: `src/routes/__root.tsx`
+- Query integration: `src/integrations/tanstack-query/root-provider.tsx`
+- CSS entrypoint: `src/styles.css`
+- Design tokens: `src/config/design-tokens.css`
+- Build/runtime wiring: `vite.config.ts`, `instrument.server.mjs`
 
-## Dependency placement
+## Styling and UI rules
 
-- Root `package.json`: workspace tooling only (`pnpm add -Dw <pkg>`).
-- App packages (`apps/web`, `apps/mobile`): app-specific runtime deps.
-- Shared package (`packages/shared`): runtime deps as `peerDependencies`; consumers install concrete versions.
+- Tailwind v4 is configured via `@tailwindcss/vite` (not PostCSS).
+- Design tokens live in `src/config/design-tokens.css`, imported by `src/styles.css`.
+- Add shadcn components via CLI: `pnpm dlx shadcn@latest add <component>`.
+- Keep `tailwindStylesheet: "./src/styles.css"` in `prettier.config.js`.
 
-Rule of thumb:
-- Used by one app only -> keep in that app.
-- Used by both apps from shared code -> peer dep in `@profound/shared` + dep in each app.
+## Validation before handoff
 
-## Styling and design-token invariants
+- `pnpm run lint`
+- `pnpm run test`
+- `pnpm run build`
 
-- Shared design tokens live in `packages/shared/config/design-tokens.css`.
-- Keep `@source "../../../packages/shared"` in both app CSS entrypoints (`apps/web/src/styles.css`, `apps/mobile/src/global.css`).
+## Required skills
 
-## Validation checklist
+Use these skills when working in this app:
 
-- Root/shared config edits: `pnpm format`
-- Web edits: `pnpm --filter profound-web lint` and `pnpm --filter profound-web build`
-- Shared edits used by web: `pnpm --filter profound-web build`
-- Mobile edits: run `pnpm --filter profound-mobile start` and validate in Expo
+- `vercel-react-best-practices`
+- `vercel-composition-patterns`
+
+If not installed, get them at https://skills.sh

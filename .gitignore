@@ -1,8 +1,8 @@
 node_modules
 .DS_Store
 dist
+dist-ssr
 .output
-.expo
 *.local
 .env
 .nitro
@@ -11,3 +11,7 @@ dist
 .vinxi
 __unconfig*
 pnpm-lock.yaml
+count.txt
+todos.json
+.claude
+.cursor

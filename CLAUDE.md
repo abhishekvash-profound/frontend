@@ -1,62 +1,64 @@
 # CLAUDE.md
 
-Agent guidance for the full monorepo.
-
-## Scope and precedence
-
-- This file applies across the repo.
-- If a deeper `CLAUDE.md` exists (`apps/web`, `apps/mobile`, `packages/shared`), that local file takes precedence for its subtree.
-
-## Monorepo map
-
-```
-frontend/
-├─ apps/
-│  ├─ web/      # TanStack Start app (profound-web)
-│  └─ mobile/   # Expo app (profound-mobile)
-├─ packages/
-│  └─ shared/   # @profound/shared
-└─ root config  # pnpm workspace + TS + Prettier + pnpm overrides
-```
+Agent guidance for the Profound web app (TanStack Start).
 
 ## Hard rules
 
 - Use `pnpm` only. Do not introduce npm/yarn lockfiles.
-- Keep root `.npmrc` as-is (`node-linker=hoisted`, `shamefully-hoist=true`) for Metro compatibility.
-- Keep React aligned to `~19.1.0` across workspaces (enforced via root `pnpm.overrides`).
-- Do not edit generated/build artifacts: `apps/web/.output/**`, `apps/web/src/routeTree.gen.ts`, `apps/mobile/.expo/**`, `**/node_modules/**`.
-- `@profound/shared` has no build step. Export raw TypeScript and update `packages/shared/package.json` `exports` when adding entry points.
-- Shared code must not import runtime env directly; accept env via function parameters.
+- Do not edit generated/build files: `src/routeTree.gen.ts`, `.output/**`, `.tanstack/**`.
+- Keep file-based routing under `src/routes/**` with `createFileRoute()`.
+- Use `createServerFn()` for server-callable logic instead of ad-hoc RPC patterns.
+- Keep `src/env.ts` as the typed env boundary (`VITE_` prefix for client vars).
+- React Compiler is enabled; avoid manual `useMemo`/`useCallback` unless proven necessary.
 
-## Core commands (run from repo root)
+## Commands
 
-- Dev web: `pnpm dev:web`
-- Dev mobile: `pnpm dev:mobile`
-- Build web: `pnpm build:web`
-- Lint web: `pnpm --filter profound-web lint`
-- Web tests: `pnpm --filter profound-web test`
-- Format check: `pnpm format`
-- Format write: `pnpm check`
-- Clean all dependencies: `pnpm clean`
+- Dev: `pnpm run dev` (port 3000, loads `.env.local`)
+- Build: `pnpm run build`
+- Start built server: `pnpm run start`
+- Preview build: `pnpm run preview`
+- Lint: `pnpm run lint`
+- Typecheck: `pnpm run typecheck`
+- Format write: `pnpm run format`
+- Format check: `pnpm run format:check`
+- Fix lint + format: `pnpm run check`
+- Tests: `pnpm run test`
 
-## Dependency placement
+## Architecture anchors
 
-- Root `package.json`: workspace-wide tooling only (`pnpm add -Dw <pkg>`).
-- App packages (`apps/web`, `apps/mobile`): app-specific runtime deps.
-- Shared package (`packages/shared`): runtime deps in `peerDependencies`, app consumers install concrete versions.
+- Router setup: `src/router.tsx`
+- Router root + document shell: `src/routes/__root.tsx`
+- Query provider/context: `src/integrations/tanstack-query/root-provider.tsx`
+- Tailwind entrypoint: `src/styles.css`
+- Design tokens: `src/config/design-tokens.css`
+- Env typing: `src/env.ts`
+- Vite + Nitro wiring: `vite.config.ts`
+- Sentry bootstrap file copied at build: `instrument.server.mjs`
 
-Rule of thumb:
-- Used by one app only: keep it in that app.
-- Used by both apps from shared code: peer dep in `@profound/shared` + direct dep in each app.
+## Styling and UI
 
-## Cross-app styling invariants
-
-- Shared tokens live in `packages/shared/config/design-tokens.css`.
-- Both app CSS entry files must keep `@source "../../../packages/shared"` (`apps/web/src/styles.css`, `apps/mobile/src/global.css`).
+- Tailwind v4 via `@tailwindcss/vite` (not PostCSS).
+- Design tokens live in `src/config/design-tokens.css`, imported by `src/styles.css`.
+- Add shadcn/ui components via CLI: `pnpm dlx shadcn@latest add <component>`.
+- Local Prettier config must keep `tailwindStylesheet: "./src/styles.css"`.
 
 ## Verification checklist
 
-- Root/shared config edits: `pnpm format`
-- Web edits: `pnpm --filter profound-web lint` and `pnpm --filter profound-web build`
-- Shared API/util edits consumed by web: `pnpm --filter profound-web build`
-- Mobile edits: run `pnpm --filter profound-mobile start` and validate in Expo (no stable lint/typecheck script yet)
+- `pnpm run lint`
+- `pnpm run test`
+- `pnpm run build`
+
+## Known gotchas
+
+- Root route uses `shellComponent` (not `component`) for TanStack Start SSR document shell.
+- Build step must copy `instrument.server.mjs` into `.output/server` (already encoded in `pnpm build`).
+- Sentry packages are externalized in Nitro (`rollupConfig.external` for `/^@sentry\//`).
+
+## Required skills
+
+Use these skills when working in this app:
+
+- `vercel-react-best-practices`
+- `vercel-composition-patterns`
+
+If not installed, get them at https://skills.sh

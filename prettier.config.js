@@ -8,6 +8,7 @@ const config = {
     plugins: ["prettier-plugin-tailwindcss"],
     tabWidth: 4,
     printWidth: 80,
+    tailwindStylesheet: "./src/styles.css",
 };
 
 export default config;

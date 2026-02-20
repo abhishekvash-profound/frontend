@@ -1,7 +1,6 @@
 @import "tailwindcss";
 @import "tw-animate-css";
-@import "@profound/shared/config/design-tokens.css";
-@source "../../../packages/shared";
+@import "./config/design-tokens.css";
 
 .dark {
     --background: var(--background-dark);
