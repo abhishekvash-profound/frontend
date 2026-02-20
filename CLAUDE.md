@@ -34,6 +34,7 @@ Agent guidance for the Profound web app (TanStack Start).
 - Env typing: `src/env.ts`
 - Vite + Nitro wiring: `vite.config.ts`
 - Sentry bootstrap file copied at build: `instrument.server.mjs`
+- Widget system: `src/components/widgets/` (see local CLAUDE.md)
 
 ## Styling and UI
 

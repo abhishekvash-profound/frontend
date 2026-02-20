@@ -32,6 +32,7 @@ Agent instructions for the Profound web app (TanStack Start).
 - CSS entrypoint: `src/styles.css`
 - Design tokens: `src/config/design-tokens.css`
 - Build/runtime wiring: `vite.config.ts`, `instrument.server.mjs`
+- Widget system: `src/components/widgets/` (see local AGENTS.md)
 
 ## Styling and UI rules
 
