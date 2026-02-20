@@ -1,62 +1,60 @@
 # CLAUDE.md — Mobile App
 
-> See also: [Root CLAUDE.md](../../CLAUDE.md) for monorepo-level context.
+See root guidance at `../../CLAUDE.md`.
 
-This file provides guidance for the mobile app (`apps/mobile/`).
+## Scope
 
-## Commands
+Rules here apply to `apps/mobile/**`.
 
-- **Start dev server:** `pnpm start`
-- **iOS simulator:** `pnpm ios`
-- **Android emulator:** `pnpm android`
-- **Web:** `pnpm web`
+## Commands (from `apps/mobile`)
 
-## Architecture
+- Build: `pnpm build`
+- Lint: `pnpm lint`
+- Typecheck: `pnpm typecheck`
+- Format write: `pnpm format`
+- Format check: `pnpm format:check`
+- Start dev server: `pnpm start`
+- iOS simulator: `pnpm ios`
+- Android emulator: `pnpm android`
+- Web target: `pnpm web`
 
-**Expo SDK 54** app with React Native 0.81.5, React 19, and Expo Router v6.
+## Hard rules
 
-### Key Files
+- Keep routes in `src/app/**` (Expo Router v6 file-based routing).
+- Keep app code in `src/**` and use `@/*` alias for imports from `src`.
+- Do not edit generated/local state dirs: `.expo/**`, `node_modules/**`.
+- Keep `metro.config.js` wired through `withUniwindConfig` using `cssEntryFile: "./src/global.css"`.
+- Keep `@source "../../../packages/shared"` in `src/global.css`.
+- React Compiler is enabled in `babel.config.js`; avoid manual `useMemo`/`useCallback` unless justified.
+- Do not import `tailwindcss-animate`; use `tw-animate-css` CSS import only.
 
-- `app.json` — Expo config (scheme: `profound`)
-- `metro.config.js` — Metro bundler config with Uniwind integration
-- `babel.config.js` — Babel config with React Compiler plugin
-- `src/app/` — File-based routing (Expo Router v6)
-- `components.json` — RNR CLI config (Uniwind template)
-- `src/components/ui/` — RNR components (added via CLI, do not manually create)
-- `src/lib/utils.ts` — re-exports `cn` from `@profound/shared/lib/utils`
-- `src/lib/theme.ts` — NAV_THEME mapping for React Navigation ThemeProvider
-- `src/global.css` — Tailwind v4 + Uniwind entrypoint, shared design tokens, `@variant light/dark` theme
+## Architecture anchors
 
-### Key Libraries
+- Expo config: `app.json`
+- Metro + Uniwind integration: `metro.config.js`
+- Babel compiler plugin: `babel.config.js`
+- Router root/layout: `src/app/_layout.tsx`
+- Global style and tokens bridge: `src/global.css`
+- Theme mapping: `src/lib/theme.ts`
 
-- **UI components:** React Native Reusables. Add: `pnpm dlx @react-native-reusables/cli@latest add <component>`
-- **Routing:** Expo Router v6 (file-based routing in `src/app/`)
-- **Styling:** Uniwind (Tailwind v4 for React Native)
-- **State management:** Zustand
+## Styling model
 
-### Styling
+- Uniwind + Tailwind v4 powers `className` styling for RN components.
+- Dark/light tokens are defined with `@variant light` and `@variant dark` in `src/global.css`.
+- Web-style `.dark` class toggling does not apply here.
 
-Uniwind provides Tailwind v4 class support on React Native via the `className` prop. Metro config applies `withUniwindConfig`. The `src/global.css` file imports both `tailwindcss` and `uniwind`.
+## UI components
 
-**Important:** The `@source "../../packages/shared"` directive in `global.css` is required for Uniwind to scan shared package files for Tailwind class usage.
+- Use React Native Reusables CLI from this directory: `pnpm dlx @react-native-reusables/cli@latest add <component>`.
+- Do not pass `--yes` or `--overwrite` (the CLI treats them as component names).
 
-### Dark Mode
+## Validation before handoff
 
-Uniwind uses `@layer theme { :root { @variant light/dark { ... } } }` — NOT the `.dark` class used on web. `_layout.tsx` wraps the app in React Navigation's `ThemeProvider` with `useColorScheme()`.
+- Launch the app (`pnpm start`) and verify routes/screens load in Expo.
+- If changes affect platform-specific behavior, verify at least one native target (`pnpm ios` or `pnpm android`).
 
-## Code Conventions
+## Known gotchas
 
-- **Path alias:** `@/*` maps to `src/*` — all app code must be inside `src/`
-- **React Compiler** is enabled via Babel — do not use manual `useMemo`/`useCallback`
-- **Strict TypeScript** via `tsconfig.base.json` (extends both Expo base and monorepo base)
-- **Cross-platform components** use `.native.tsx` extension (Metro resolves this natively)
-
-## Gotchas
-
-- **Monorepo detection:** Expo SDK 54 auto-detects the workspace root for Metro, no extra config needed
-- **`node-linker=hoisted`** in root `.npmrc` is required for Metro/React Native compatibility
-- **React version:** Must stay at `~19.1.0` for RN 0.81.5 compatibility (enforced by root pnpm overrides)
-- **Uniwind is build-time:** Compiles CSS to RN StyleSheet at build time. `var()` refs to `:root` custom properties may not resolve — test before assuming.
-- **Content scanning:** Uniwind only generates styles for classes in scanned files. New directories with Tailwind classes need `@source` in `global.css`.
-- **tw-animate-css, not tailwindcss-animate:** `tailwindcss-animate` is a JS plugin, not CSS-importable.
-- **RNR CLI flags:** Do NOT pass `--yes` or `--overwrite` — the CLI treats them as component names.
+- `node-linker=hoisted` at repo root is required for Metro compatibility.
+- Uniwind is compile-time; not all CSS custom-property patterns behave like web.
+- Tailwind classes are generated only from scanned files; if new class locations are missed, update `@source` directives.

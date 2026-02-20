@@ -1,6 +1,8 @@
 node_modules
 pnpm-lock.yaml
 routeTree.gen.ts
+**/routeTree.gen.ts
+**/src/uniwind-types.d.ts
 .expo
 dist
 .output

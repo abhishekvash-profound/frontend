@@ -1,7 +1,11 @@
 import "../global.css";
 
 import { useColorScheme } from "react-native";
-import { DarkTheme, DefaultTheme, ThemeProvider } from "@react-navigation/native";
+import {
+    DarkTheme,
+    DefaultTheme,
+    ThemeProvider,
+} from "@react-navigation/native";
 import { PortalHost } from "@rn-primitives/portal";
 import { Slot } from "expo-router";
 import { NAV_THEME } from "@/lib/theme";

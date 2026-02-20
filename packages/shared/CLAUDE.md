@@ -1,33 +1,37 @@
 # CLAUDE.md — Shared Package
 
-> See also: [Root CLAUDE.md](../../CLAUDE.md) for monorepo-level context.
+See root guidance at `../../CLAUDE.md`.
 
-This file provides guidance for the shared package (`packages/shared/`, published as `@profound/shared`).
+## Scope
 
-## No Build Step
+Rules here apply to `packages/shared/**` (published as `@profound/shared`).
 
-This package exports raw `.ts`/`.tsx` source. Vite (web) and Metro (mobile) consume TypeScript directly. There is no compile or bundle step.
+## Hard rules
 
-## Exports
+- No build step. Export raw `.ts`/`.tsx` and `.css`; web/mobile bundlers compile it.
+- Do not add runtime `dependencies` here unless there is a strong, reviewed reason.
+- Runtime libraries used by shared code must be declared in `peerDependencies`.
+- When adding/changing public modules, update `package.json` `exports` immediately.
+- Shared modules must be platform-agnostic by default.
+- Use `.web.tsx` and `.native.tsx` only when behavior must diverge by platform.
+- Never read app env directly in shared code; accept values through parameters.
 
-Defined in `package.json` `exports` map:
+## Current public exports
 
-- `@profound/shared/api` — API hooks (`./api/index.ts`)
-- `@profound/shared/lib/utils` — `cn()` utility (`./lib/utils.ts`)
-- `@profound/shared/config` — Config barrel (`./config/index.ts`)
-- `@profound/shared/config/*` — Individual config files (`./config/*.ts`)
-- `@profound/shared/config/design-tokens.css` — CSS design tokens
+- `@profound/shared/api` -> `./api/index.ts`
+- `@profound/shared/lib/utils` -> `./lib/utils.ts`
+- `@profound/shared/config` -> `./config/index.ts`
+- `@profound/shared/config/*` -> `./config/*.ts`
+- `@profound/shared/config/design-tokens.css`
 
-When adding new exports, update the `exports` map in `package.json`.
+## Design tokens
 
-## Dependencies
+- Shared design tokens live in `config/design-tokens.css`.
+- Both apps import this file and scan `packages/shared` via `@source "../../../packages/shared"`.
+- Keep token names stable unless you update both app style layers.
 
-- **No `dependencies`** — all runtime deps are `peerDependencies` (React, TanStack Query, Zod, clsx, tailwind-merge, cva)
-- Each consuming app (`apps/web`, `apps/mobile`) installs these as direct deps
-- This prevents duplicate copies of singleton-sensitive packages
+## Change checklist
 
-## Gotchas
-
-- **Env vars:** Never import env vars directly. Accept them as function parameters so each app can inject its own.
-- **New Tailwind classes:** Both apps have `@source "../../packages/shared"` in their CSS entrypoints, so new subdirectories are scanned automatically.
-- **CSS design tokens:** `config/design-tokens.css` is the single source of truth for colors/spacing shared across web and mobile.
+- Update `exports` map if new files should be importable.
+- Ensure both apps have required peer dependencies installed.
+- Validate web integration after shared changes: `pnpm --filter profound-web build`.
