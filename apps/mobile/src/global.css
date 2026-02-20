@@ -1,4 +1,65 @@
 @import "tailwindcss";
 @import "uniwind";
+@import "tw-animate-css";
 @import "@profound/shared/config/design-tokens.css";
 @source "../../../packages/shared";
+
+@theme {
+    --spacing-hairline: hairlineWidth();
+}
+
+@layer theme {
+    :root {
+        @variant light {
+            --color-background: var(--background);
+            --color-foreground: var(--foreground);
+            --color-card: var(--card);
+            --color-card-foreground: var(--card-foreground);
+            --color-popover: var(--popover);
+            --color-popover-foreground: var(--popover-foreground);
+            --color-primary: var(--primary);
+            --color-primary-foreground: var(--primary-foreground);
+            --color-secondary: var(--secondary);
+            --color-secondary-foreground: var(--secondary-foreground);
+            --color-muted: var(--muted);
+            --color-muted-foreground: var(--muted-foreground);
+            --color-accent: var(--accent);
+            --color-accent-foreground: var(--accent-foreground);
+            --color-destructive: var(--destructive);
+            --color-border: var(--border);
+            --color-input: var(--input);
+            --color-ring: var(--ring);
+            --color-chart-1: var(--chart-1);
+            --color-chart-2: var(--chart-2);
+            --color-chart-3: var(--chart-3);
+            --color-chart-4: var(--chart-4);
+            --color-chart-5: var(--chart-5);
+        }
+
+        @variant dark {
+            --color-background: var(--background-dark);
+            --color-foreground: var(--foreground-dark);
+            --color-card: var(--card-dark);
+            --color-card-foreground: var(--card-foreground-dark);
+            --color-popover: var(--popover-dark);
+            --color-popover-foreground: var(--popover-foreground-dark);
+            --color-primary: var(--primary-dark);
+            --color-primary-foreground: var(--primary-foreground-dark);
+            --color-secondary: var(--secondary-dark);
+            --color-secondary-foreground: var(--secondary-foreground-dark);
+            --color-muted: var(--muted-dark);
+            --color-muted-foreground: var(--muted-foreground-dark);
+            --color-accent: var(--accent-dark);
+            --color-accent-foreground: var(--accent-foreground-dark);
+            --color-destructive: var(--destructive-dark);
+            --color-border: var(--border-dark);
+            --color-input: var(--input-dark);
+            --color-ring: var(--ring-dark);
+            --color-chart-1: var(--chart-1-dark);
+            --color-chart-2: var(--chart-2-dark);
+            --color-chart-3: var(--chart-3-dark);
+            --color-chart-4: var(--chart-4-dark);
+            --color-chart-5: var(--chart-5-dark);
+        }
+    }
+}

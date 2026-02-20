@@ -45,9 +45,14 @@ export const Route = createRootRouteWithContext<MyRouterContext>()({
 function RootDocument({ children }: { children: React.ReactNode }) {
     const { queryClient } = Route.useRouteContext();
     return (
-        <html lang="en">
+        <html lang="en" suppressHydrationWarning>
             <head>
                 <HeadContent />
+                <script
+                    dangerouslySetInnerHTML={{
+                        __html: `(function(){try{var d=document.documentElement;var t=localStorage.getItem("theme");if(t==="dark"||(!t&&window.matchMedia("(prefers-color-scheme:dark)").matches)){d.classList.add("dark")}else{d.classList.remove("dark")}}catch(e){}})()`,
+                    }}
+                />
             </head>
             <body>
                 <TanStackQueryProvider queryClient={queryClient}>

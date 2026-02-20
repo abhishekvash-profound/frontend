@@ -9,7 +9,7 @@ pnpm workspaces monorepo with hoisted `node_modules` (`node-linker=hoisted` in `
 ```
 frontend/
 ├─ apps/
-│  ├─ web/          # TanStack Start app (profound-frontend)
+│  ├─ web/          # TanStack Start app (profound-web)
 │  └─ mobile/       # Expo app (profound-mobile)
 ├─ packages/
 │  └─ shared/       # @profound/shared — API hooks, UI primitives, design tokens
@@ -22,18 +22,18 @@ frontend/
 
 ## Commands
 
-- **Dev web:** `pnpm dev:web` or `pnpm --filter profound-frontend dev`
+- **Dev web:** `pnpm dev:web` or `pnpm --filter profound-web dev`
 - **Dev mobile:** `pnpm dev:mobile` or `pnpm --filter profound-mobile start`
-- **Build web:** `pnpm build:web` or `pnpm --filter profound-frontend build`
-- **Lint web:** `pnpm --filter profound-frontend lint`
+- **Build web:** `pnpm build:web` or `pnpm --filter profound-web build`
+- **Lint web:** `pnpm --filter profound-web lint`
 - **Format check:** `pnpm format`
 - **Format fix:** `pnpm check`
-- **Run web tests:** `pnpm --filter profound-frontend test`
+- **Run web tests:** `pnpm --filter profound-web test`
 
 ## Shared Package (`@profound/shared`)
 
 - **No build step** — exports raw `.ts`/`.tsx` source consumed directly by Vite and Metro
-- Import paths: `@profound/shared/api`, `@profound/shared/ui/*`, `@profound/shared/config`
+- Import paths: `@profound/shared/api`, `@profound/shared/lib/utils`, `@profound/shared/config`
 - **peerDependencies** for singleton-sensitive packages (React, React Query, Zod)
 - Cross-platform components use `.web.tsx` / `.native.tsx` convention
 - Env vars are injected via function params, not imported directly
@@ -65,6 +65,13 @@ Expo SDK 54 pins React at `~19.1.0`. The root `package.json` has `pnpm.overrides
 - **App `package.json`** (`apps/web/`, `apps/mobile/`): App-specific deps. Install with `pnpm --filter <app-name> add <pkg>`.
 - **Shared `package.json`** (`packages/shared/`): Only devDependencies for types. Runtime deps go in `peerDependencies`. Install with `pnpm --filter @profound/shared add -D <pkg>`.
 - **Decision**: If only one app uses it → app-level. If both apps use it and shared imports it → peerDep in shared + dep in each app. If dev tooling used everywhere → root.
+
+## UI Component System
+
+- **Web:** shadcn/ui — `pnpm dlx shadcn@latest add <component>` from `apps/web/`
+- **Mobile:** React Native Reusables — `pnpm dlx @react-native-reusables/cli@latest add <component>` from `apps/mobile/`
+- **Shared:** Design tokens in `packages/shared/config/design-tokens.css`, `cn()` in `packages/shared/lib/utils.ts`
+- Both CLIs read `components.json` in their app root. Do NOT pass flags like `--yes` — they get treated as component names.
 
 ## Code Conventions
 

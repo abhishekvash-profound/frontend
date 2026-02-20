@@ -26,11 +26,15 @@ This file provides guidance for the web app (`apps/web/`).
 - `prettier.config.js` — Local override of root config, adds `tailwindStylesheet`
 - `src/router.tsx` — Router setup, threads QueryClient into route context
 - `src/env.ts` — Typed env vars (T3 Env + Zod)
-- `src/styles.css` — Tailwind v4 entrypoint + shared design tokens import + `@source` for shared package
-- `src/routes/__root.tsx` — Root layout, injects router context
+- `components.json` — shadcn CLI config (new-york style, neutral base)
+- `src/components/ui/` — shadcn components (added via CLI, do not manually create)
+- `src/lib/utils.ts` — re-exports `cn` from `@profound/shared/lib/utils`
+- `src/styles.css` — Tailwind v4 entrypoint, design tokens, `.dark` variable overrides, `@theme inline` mapping
+- `src/routes/__root.tsx` — Root layout, injects router context, dark mode inline script
 
 ### Key Libraries
 
+- **UI components:** shadcn/ui (Radix primitives + Tailwind). Add: `pnpm dlx shadcn@latest add <component>`
 - **State management:** Zustand
 - **Forms:** React Hook Form
 - **Animations:** Motion (Framer Motion v12)
@@ -77,6 +81,10 @@ Vitest with jsdom and `@testing-library/react`. No test files exist yet. Place t
 - **ESLint:** Uses `@tanstack/eslint-config` as the base (see `eslint.config.js`)
 - **Tailwind CSS v4** via Vite plugin (not PostCSS)
 - **Icons:** Lucide React
+
+### Dark Mode
+
+Class-based via `.dark` on `<html>`. Inline script in `__root.tsx` checks `localStorage.theme` / `prefers-color-scheme`. Web's `styles.css` maps `--*-dark` variables from shared tokens onto base variables inside `.dark {}`.
 
 ## Gotchas
 

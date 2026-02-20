@@ -1,9 +1,9 @@
 {
     "private": true,
     "scripts": {
-        "dev:web": "pnpm --filter profound-frontend dev",
+        "dev:web": "pnpm --filter profound-web dev",
         "dev:mobile": "pnpm --filter profound-mobile start",
-        "build:web": "pnpm --filter profound-frontend build",
+        "build:web": "pnpm --filter profound-web build",
         "format": "prettier --check .",
         "check": "prettier --write .",
         "clean": "rm -rf apps/*/node_modules packages/*/node_modules node_modules pnpm-lock.yaml"

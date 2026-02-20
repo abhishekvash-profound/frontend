@@ -1,5 +1,5 @@
 {
-    "projectName": "profound-frontend",
+    "projectName": "profound-web",
     "mode": "file-router",
     "typescript": true,
     "tailwind": true,
